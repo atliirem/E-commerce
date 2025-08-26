@@ -1,20 +1,30 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, StyleSheet, Text, View } from "react-native";
+import React from "react";
 
-export default function App() {
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
+import { NavigationContainer } from "@react-navigation/native";
+
+import AppNavigator from "./navigation/AppNavigator"
+import { Provider } from "react-redux";
+import { store } from "./redux/store";
+
+
+import Cart from "./screens/CardScreen";
+
+const Stack = createNativeStackNavigator();
+const App = () => {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Provider store={store}>
+      <NavigationContainer>
+        <AppNavigator />
+      </NavigationContainer>
+    </Provider>
   );
-}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  //<RootNavigation />;
+};
+
+export default App;
+
+const styles = StyleSheet.create({});
